@@ -38,7 +38,22 @@ Expected output: every test passes (the count grows lesson by lesson; final less
 
 Step through the lessons chronologically. Each commit leaves the tree in a runnable state — `bun test` is green at every commit.
 
-See [the article](https://typescript.nicedx.com/tanstack-query-cache-invalidation/) for the full walkthrough; the commit list below is the executable companion.
+| Step | Commit | Description |
+|---|---|---|
+| 0 | [`ff0cdfe`](https://github.com/vytharion/tanstack-query-cache-invalidation/commit/ff0cdfe) | Project scaffold — `TodoApi` fake + sanity test |
+| 1 | [`a4cf992`](https://github.com/vytharion/tanstack-query-cache-invalidation/commit/a4cf992) | QueryClient factory + key factory + fetchQuery cache |
+| 2 | [`1e15c71`](https://github.com/vytharion/tanstack-query-cache-invalidation/commit/1e15c71) | `invalidateQueries` — prefix match vs `exact:true` |
+| 3 | [`5c6245a`](https://github.com/vytharion/tanstack-query-cache-invalidation/commit/5c6245a) | Optimistic toggle with snapshot rollback on error |
+| 4 | [`f881fef`](https://github.com/vytharion/tanstack-query-cache-invalidation/commit/f881fef) | Stale vs evicted — `refetchType:'none'` + `removeQueries` |
+| 5 | [`a4cda65`](https://github.com/vytharion/tanstack-query-cache-invalidation/commit/a4cda65) | Selective invalidation via `predicate` |
+
+To replay a specific step:
+
+```bash
+git checkout <step-sha>
+bun install
+bun test
+```
 
 ## Repo layout
 
@@ -47,7 +62,10 @@ src/
   todoApi.ts       — fake in-memory Todo API (no fetch, no network)
   queryClient.ts   — QueryClient factory with sensible defaults
   queries.ts       — query key factory + fetcher wrappers
-  mutations.ts     — mutation builders: invalidate, optimistic, predicate
+  mutations.ts     — invalidateQueries patterns
+  optimistic.ts    — optimistic update with snapshot/rollback
+  staleness.ts     — staleTime + invalidate refetchType:'none'
+  predicate.ts     — predicate-based selective invalidation
 tests/             — one test file per lesson
 ```
 
